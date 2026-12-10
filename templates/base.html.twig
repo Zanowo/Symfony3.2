@@ -1,0 +1,11 @@
+<!doctype html>
+{#base.html.twig содержит общую оболочку сайта: шапку, навигацию, сообщения и место для содержимого страницы. Другие Twig-шаблоны наследуют его.#}
+<html lang="ru">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{% block title %}Дневник островов — Forager{% endblock %}</title><link rel="stylesheet" href="{{ asset('styles/app.css') }}"></head>
+<body>
+{# Общая шапка и навигация, видимые на каждой странице. #}
+<header class="top"><a class="brand" href="{{ path('resource_index') }}">Forager <span>Дневник островов</span></a><nav><a href="{{ path('resource_index') }}">Находки</a><a class="button small" href="{{ path('resource_new') }}">＋ Добавить</a></nav></header><main class="wrap">
+{# Показываем сообщения об успешном добавлении, изменении или удалении. Кнопка "Добавить" она ведёт по маршруту resourse_new, что объявлен атрибутом ResourceController.php#}
+{% for message in app.flashes('success') %}<div class="flash">{{ message }}</div>{% endfor %}
+{# На это место дочерняя страница подставит своё содержимое. #}
+{% block body %}{% endblock %}</main><footer>Твой маленький архив приключений · Forager</footer></body></html>

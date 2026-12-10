@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+{% block body %}
+{# Заголовок дневника и число записей. #}
+<section class="intro"><div><p class="eyebrow">ПОЛЕВОЙ ЖУРНАЛ</p><h1>Что нашлось<br>на островах?</h1><p>Собирай ресурсы, отмечай места и не теряй важные открытия.</p></div><div class="sun">✦</div></section>
+<div class="section-title"><h2>Записи дневника</h2><span>{{ resources|length }} находок</span></div>
+{# Пустой дневник предлагает добавить запись; иначе рисуем карточки находок. #}
+{% if resources is empty %}<div class="empty"><div>🌱</div><h3>Дневник пока пуст</h3><p>Добавь первую находку из своего путешествия.</p><a class="button" href="{{ path('resource_new') }}">Добавить находку</a></div>{% else %}<section class="grid">{% for item in resources %}<article class="card">
+{# Показываем картинку, если она загружена, иначе — заглушку. #}
+{% if item.imageName %}<img class="cover" src="{{ asset('uploads/' ~ item.imageName) }}" alt="{{ item.name }}">{% else %}<div class="cover placeholder">✿</div>{% endif %}<div class="card-body"><div class="meta"><span class="tag">{{ item.kind }}</span><span>{{ item.region.name }}</span></div><h3>{{ item.name }}</h3><p>{{ item.description|length > 160 ? item.description|slice(0, 160) ~ '…' : item.description }}</p><div class="quantity">В запасе <b>{{ item.quantity }}</b>{% if item.relatedResource %}<small>Связано с: {{ item.relatedResource.name }}</small>{% endif %}</div>
+{# Действия для этой записи: редактирование или удаление. #}
+<div class="actions"><a href="{{ path('resource_edit', {id:item.id}) }}">Изменить</a><form method="post" action="{{ path('resource_delete', {id:item.id}) }}" onsubmit="return confirm('Удалить эту запись?')"><button class="link danger">Удалить</button></form></div></div></article>{% endfor %}</section>{% endif %}{% endblock %}
